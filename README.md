@@ -6,7 +6,7 @@ your score.
 ## What it does
 
 - **Browse** tab: pick a letter to see its accepted song titles and the album each one is from. Tapping a title locks it in as your pick.
-- **Test** tab: you are shown a letter and answer by voice (the browser's Web Speech API, where available) or by typing a title. You can reveal the songs or mark the letter as missed, then move to the next letter.
+- **Test** tab: you are shown a letter and answer by voice (the browser's Web Speech API, where available) or by typing a title. The whole title is needed; part of a word does not score. You can reveal the songs or mark the letter as missed, then move to the next letter.
 - **Score** out of 24: the house rule crosses out **Q** and **X** (no entries), so 24 letters count.
 - Progress is saved in the browser (`localStorage`, key `eminemAZState`); the Reset button clears the run.
 
