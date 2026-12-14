@@ -108,7 +108,7 @@ function setMode(m){mode=m;document.querySelectorAll('.tab').forEach(x=>x.classL
 function showTest(l){selected=l;testLetter.textContent=l;feedback.textContent='';feedback.className='feedback';heard.textContent='';guess.value='';choices.classList.add('hidden');choices.innerHTML='';CATALOG[l].forEach(x=>choices.appendChild(songButton(x,t=>markCorrect('Locked in: '+t))));renderLetters();}
 function markCorrect(msg){state[selected]='correct';save();feedback.textContent='✓ '+msg;feedback.className='feedback ok';renderLetters();}
 function markMiss(){state[selected]='missed';save();feedback.textContent='✕ Marked missed.';feedback.className='feedback bad';renderLetters();}
-function checkGuess(raw){const n=norm(raw);heard.textContent=raw?'Heard/typed: “'+raw+'”':'';const match=CATALOG[selected].find(([t])=>{const x=norm(t);return n===x || n.includes(x) || x.includes(n);});if(match){markCorrect(match[0]+' counts.');return true;}feedback.textContent='No match yet — try again, reveal the songs, or mark it missed.';feedback.className='feedback bad';return false;}
+function checkGuess(raw){const n=norm(raw);heard.textContent=raw?'Heard/typed: “'+raw+'”':'';const match=CATALOG[selected].find(([t])=>{const x=norm(t);return n===x || n.includes(x) || (n.length>3 && x.includes(n));});if(match){markCorrect(match[0]+' counts.');return true;}feedback.textContent='No match yet — try again, reveal the songs, or mark it missed.';feedback.className='feedback bad';return false;}
 function next(){idx=(idx+1)%playable.length;showTest(playable[idx]);}
 
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
